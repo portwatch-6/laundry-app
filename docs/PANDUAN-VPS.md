@@ -19,7 +19,7 @@ ssh root@IP-VPS
 
 Kalau ditanya `Are you sure you want to continue connecting`, ketik `yes`. Lalu ketik password VPS. Huruf password memang tidak terlihat saat diketik.
 
-3. **[VPS]** Cek versi Ubuntu, harus 22.04 atau 24.04:
+3. **[VPS]** Cek versi Ubuntu, harus 22.04, 24.04, atau 26.04:
 
 ```
 lsb_release -d

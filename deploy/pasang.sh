@@ -4,11 +4,11 @@
 #   bash deploy/pasang.sh freshpol.my.id     memakai domain sendiri
 . "$(dirname "$0")/umum.sh"
 
-if ! docker compose version >/dev/null 2>&1; then
+if ! docker compose version >/dev/null 2>&1 || ! docker buildx version >/dev/null 2>&1; then
   echo "[1/4] Memasang Docker..."
   export DEBIAN_FRONTEND=noninteractive
   apt-get -o DPkg::Lock::Timeout=300 update -q
-  apt-get -o DPkg::Lock::Timeout=300 install -y -q docker.io docker-compose-v2
+  apt-get -o DPkg::Lock::Timeout=300 install -y -q docker.io docker-compose-v2 docker-buildx cron
 else
   echo "[1/4] Docker sudah terpasang."
 fi
